@@ -512,6 +512,7 @@ async function copyProductionSnapshot(dedicatedPageEnabled) {
     "CNAME",
     "apple-touch-icon.png",
     "author-photo.jpg",
+    "emory-closing-remarks",
     "favicon-32.png",
     "favicon.ico",
     "index.html",
