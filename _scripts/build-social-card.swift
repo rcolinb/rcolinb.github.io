@@ -40,7 +40,7 @@ context.setFillColor(color(222, 223, 216))
 context.fill(CGRect(x: 96, y: 533, width: 1008, height: 1))
 context.fill(CGRect(x: 96, y: 96, width: 1008, height: 1))
 
-centered("R. Colin Blenis", fontName: "Georgia", size: 68, color: color(37, 39, 36), top: 219)
+centered("Colin Blenis", fontName: "Georgia", size: 68, color: color(37, 39, 36), top: 219)
 centered("Nursing scholarship & writing", fontName: "Georgia-Italic", size: 29, color: color(100, 102, 95), top: 321)
 centered("rcblenis.com", fontName: "Helvetica", size: 21, color: color(100, 102, 95), top: 465)
 

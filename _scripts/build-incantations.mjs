@@ -366,7 +366,7 @@ ${generatedPageMarker}
   gtag('config', 'G-X88EXVCJZJ');
 </script>
 
-<title>&ldquo;${escapeHtml(config.title)}&rdquo; | R.C. Blenis</title>
+<title>&ldquo;${escapeHtml(config.title)}&rdquo; | Colin Blenis</title>
 <meta name="theme-color" content="#fdfdfb">
 <meta name="description" content="Winner of the 2026 Indiana Review Creative Nonfiction Prize, selected by Ross Gay.">
 <link rel="canonical" href="https://rcblenis.com/incantations.html">
@@ -375,22 +375,22 @@ ${generatedPageMarker}
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
-<meta property="og:title" content="&ldquo;${escapeHtml(config.title)}&rdquo; | R.C. Blenis">
+<meta property="og:title" content="&ldquo;${escapeHtml(config.title)}&rdquo; | Colin Blenis">
 <meta property="og:description" content="Winner of the 2026 Indiana Review Creative Nonfiction Prize, selected by Ross Gay.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rcblenis.com/incantations.html">
-<meta property="og:site_name" content="R. Colin Blenis">
+<meta property="og:site_name" content="Colin Blenis">
 <meta property="og:image" content="https://rcblenis.com/social-card.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="R. Colin Blenis — Nursing scholarship and writing">
+<meta property="og:image:alt" content="Colin Blenis — Nursing scholarship and writing">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="&ldquo;${escapeHtml(config.title)}&rdquo; | R.C. Blenis">
+<meta name="twitter:title" content="&ldquo;${escapeHtml(config.title)}&rdquo; | Colin Blenis">
 <meta name="twitter:description" content="Winner of the 2026 Indiana Review Creative Nonfiction Prize, selected by Ross Gay.">
 <meta name="twitter:image" content="https://rcblenis.com/social-card.jpg">
-<meta name="twitter:image:alt" content="R. Colin Blenis — Nursing scholarship and writing">
+<meta name="twitter:image:alt" content="Colin Blenis — Nursing scholarship and writing">
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -399,7 +399,7 @@ ${generatedPageMarker}
 <a class="skip-link" href="#main">Skip to content</a>
 
 <nav id="mainNav" aria-label="Main">
-  <a class="nav-name" href="index.html">R. Colin Blenis</a>
+  <a class="nav-name" href="index.html">Colin Blenis</a>
   <ul class="nav-links" id="navLinks">
     <li><a href="index.html">Home</a></li>
     <li><a href="research.html">Research</a></li>
@@ -417,7 +417,7 @@ ${generatedPageMarker}
     <header class="essay-page-header reveal">
       <p class="essay-kicker">${escapeHtml(config.award)}</p>
       <h1>&ldquo;${escapeHtml(config.title)}&rdquo;</h1>
-      <p class="essay-byline">by R.C. Blenis</p>
+      <p class="essay-byline">by Colin Blenis</p>
       <div class="section-divider"></div>
       <p class="essay-status">Selected by ${escapeHtml(config.judge)}</p>
       <p class="essay-publication-status">${publicationLine}</p>
@@ -443,7 +443,7 @@ ${optionalSectionsMarkup}
     <a href="RCBlenis_CV.pdf">CV (PDF)</a>
     <a href="index.html#contact">Contact</a>
   </nav>
-  <p>&copy; 2026 R.C. Blenis. All rights reserved. Views expressed here are my own.</p>
+  <p>&copy; 2026 Colin Blenis. All rights reserved. Views expressed here are my own.</p>
 </footer>
 
 <script src="site.js"></script>
@@ -563,7 +563,7 @@ const navItem = dedicatedPageEnabled
   ? '    <li><a href="incantations.html">Incantations</a></li>'
   : "";
 const scholarshipDescription =
-  "R. Colin Blenis is a nurse educator, researcher, and writer based in Atlanta. His scholarship explores nursing education, ethics, memory, and the health humanities.";
+  "Colin Blenis is a nurse educator, researcher, and writer based in Atlanta. His scholarship explores nursing education, ethics, memory, and the health humanities.";
 
 let indexHtml = await readFile(join(root, "index.html"), "utf8");
 indexHtml = replaceHtmlRegion(indexHtml, "INCANTATIONS_NAV", navItem);
