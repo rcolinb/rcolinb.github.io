@@ -271,7 +271,12 @@ p { text-wrap: pretty; }
 /* Biography and correspondence. */
 #about .section-content::after { content: ''; display: table; clear: both; }
 .about-photo { width: 146px; float: right; margin: 0.45rem 0 1.25rem 2rem; }
-.about-photo img { filter: grayscale(1); }
+.about-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 57% center;
+}
 .about-content p { margin-bottom: 1.2rem; }
 .about-content p:last-child { margin-bottom: 0; }
 .contact-inner .section-title { margin-bottom: 1.4rem; }
