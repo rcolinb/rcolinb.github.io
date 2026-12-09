@@ -39,7 +39,7 @@ window.PUBLICATIONS = [
   {"genre":"cnf","status":"forthcoming","title":"Incantations","awardNote":"Winner of the 2026 Indiana Review Creative Nonfiction Prize, selected by Ross Gay","venue":"Indiana Review","date":"Forthcoming","announcementUrl":"https://www.instagram.com/p/DbGP1PPkadH/?img_index=1"},
   // INCANTATIONS_PUBLICATION:END
   { genre:'cnf', status:'forthcoming', title:'Without Identifiable Antecedent', venue:'Fourth Genre: Explorations in Nonfiction', date:'Forthcoming' },
-  { genre:'cnf', status:'forthcoming', id:'the-net', title:'The Net', venue:'River Teeth: A Journal of Nonfiction Narrative', date:'Forthcoming', awardNote:'Nominated for a Pushcart Prize by River Teeth' },
+  { genre:'cnf', status:'published', id:'the-net', title:'The Net', venue:'River Teeth: A Journal of Nonfiction Narrative', date:'Vol. 28, No. 1, Fall 2026, pp. 9–19', url:'https://doi.org/10.1353/rvt.2026.a1008990', linkText:'Read &ldquo;The Net&rdquo; on Project MUSE &rarr;', awardNote:'Nominated for a Pushcart Prize by River Teeth' },
   { genre:'cnf', status:'forthcoming', title:'Holding', venue:'American Journal of Nursing', date:'Forthcoming', note:'Reflections' },
   { genre:'cnf', status:'published', selected:true, title:'The Body Knows First', venue:'American Journal of Nursing', date:'Vol. 126.5, May 2026', url:'https://journals.lww.com/ajnonline/citation/2026/05000/the_body_knows_first.14.aspx' },
   { genre:'cnf', status:'published', title:'The Thread You Follow', venue:'West Trade Review', date:'January 2026', url:'https://www.westtradereview.com/onlineexclusiveW25Blenis.html' },
