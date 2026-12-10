@@ -424,13 +424,15 @@ footer {
 @media screen {
   :root {
     color-scheme: dark;
-    --paper: #0b1523;
+    --paper: #10152a;
     --ink: #fff7e8;
     --body: #f0eee9;
-    --muted: #c6d0d9;
-    --rule: rgb(211 225 242 / 25%);
+    --muted: #ced0e2;
+    --rule: rgb(214 219 245 / 25%);
     --link: #f2d3a2;
-    --reading-surface: rgb(8 18 31 / 92%);
+    --surface-rgb: 12 17 35;
+    --photo-shade-rgb: 7 11 28;
+    --reading-surface: rgb(var(--surface-rgb) / 92%);
     --site-gutter: max(clamp(1rem, 5.6vw, 5.5rem), calc((100% - 86rem) / 2));
     --nav-height: 4.2rem;
     --section-width: min(37rem, 49vw, calc(100% - 2 * var(--site-gutter)));
@@ -447,7 +449,7 @@ footer {
     pointer-events: none;
     background-color: var(--paper);
     background-image:
-      linear-gradient(90deg, rgb(5 11 20 / 51%), rgb(5 11 20 / 16%) 44%, transparent 68%),
+      linear-gradient(90deg, rgb(var(--photo-shade-rgb) / 51%), rgb(var(--photo-shade-rgb) / 16%) 44%, transparent 68%),
       url('photography/images/heron-landscape.jpg');
     background-position: 50% 43%;
     background-size: cover;
@@ -467,7 +469,7 @@ footer {
     min-height: var(--nav-height);
     padding: .55rem var(--site-gutter);
     gap: .3rem 1.4rem;
-    background: rgb(7 17 30 / 87%);
+    background: rgb(var(--surface-rgb) / 87%);
     backdrop-filter: blur(10px);
     border-bottom-color: rgb(220 229 238 / 21%);
   }
@@ -505,7 +507,7 @@ footer {
   .hero-context { max-width: 41ch; line-height: 1.62; }
   .hero-actions { justify-content: flex-start; margin-top: 1.6rem; }
   .hero-actions .action-primary {
-    background: rgb(7 17 30 / 69%);
+    background: rgb(var(--surface-rgb) / 69%);
     border: 1px solid rgb(242 211 162 / 69%);
     padding: .55rem .95rem;
     color: var(--ink);
@@ -549,7 +551,7 @@ footer {
 
     body::before {
       background-image:
-        linear-gradient(180deg, rgb(6 14 25 / 35%) 0%, transparent 20% 46%, rgb(6 14 25 / 71%) 70%, rgb(6 14 25 / 94%) 100%),
+        linear-gradient(180deg, rgb(var(--photo-shade-rgb) / 35%) 0%, transparent 20% 46%, rgb(var(--photo-shade-rgb) / 71%) 70%, rgb(var(--photo-shade-rgb) / 94%) 100%),
         url('photography/images/heron-portrait.jpg');
       background-position: 78% 46%;
     }
