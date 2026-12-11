@@ -17,34 +17,52 @@
 .gallery-lead figcaption { margin-top: 0.85rem; }
 .gallery-lead strong { color: var(--ink); font-size: 1.08rem; font-weight: 500; }
 .gallery-lead .text-link, .gallery-temple-caption .text-link { color: var(--link, var(--ink)); }
+.gallery-field-note { flex-basis: 100%; margin-top: 0.3rem; color: var(--body); }
 .gallery-essay-feature { width: 100%; }
+
+.gallery-pair {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 1.15rem 1.8rem;
+}
+
+@media (min-width: 701px) {
+  /* Columns follow the original aspect ratios so both images share a height. */
+  .gallery-pair-windows { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
+  .gallery-pair-glass { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); }
+}
 
 .gallery-viewer {
   position: fixed;
   inset: 0;
-  width: max-content;
-  max-width: calc(100% - 1.5rem);
-  max-height: calc(100% - 1.5rem);
+  width: min(76rem, calc(100% - 1.5rem));
+  height: min(54rem, calc(100% - 1.5rem));
   margin: auto;
   padding: clamp(0.65rem, 2vw, 1.2rem);
   border: 1px solid var(--rule);
   background: var(--paper);
 }
 
+.gallery-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.65rem;
+}
+
 .gallery-viewer::backdrop { background: rgb(3 6 14 / 86%); }
 
-.gallery-viewer-bar {
+.gallery-viewer-bar,
+.gallery-viewer-navigation {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 0.75rem;
 }
 
 .gallery-viewer-bar h2 { font-size: clamp(0.9rem, 2.4vw, 1.1rem); font-weight: 500; }
 .gallery-viewer button {
   padding: 0.25rem 0.65rem;
-  min-height: 2rem;
+  min-height: 44px;
   border: 1px solid var(--rule);
   background: var(--paper);
   color: var(--ink);
@@ -52,12 +70,12 @@
   cursor: pointer;
 }
 
+.gallery-viewer button:hover { border-color: var(--ink); }
+
 .gallery-viewer img {
-  width: auto;
-  max-height: calc(100vh - 7rem);
-  max-height: calc(100dvh - 7rem);
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  margin-inline: auto;
 }
 
 @media screen {
