@@ -550,8 +550,9 @@ footer {
     }
 
     body::before {
+      --portrait-fade-end: rgb(var(--photo-shade-rgb) / 94%);
       background-image:
-        linear-gradient(180deg, rgb(var(--photo-shade-rgb) / 35%) 0%, transparent 20% 46%, rgb(var(--photo-shade-rgb) / 71%) 70%, rgb(var(--photo-shade-rgb) / 94%) 100%),
+        linear-gradient(180deg, rgb(var(--photo-shade-rgb) / 35%) 0%, transparent 20% 46%, rgb(var(--photo-shade-rgb) / 71%) 70%, var(--portrait-fade-end) 100%),
         url('photography/images/heron-portrait.jpg');
       background-position: 78% 46%;
     }
@@ -567,6 +568,15 @@ footer {
 
     .pubpage-main.photo-gallery, .essay-page.photo-essay {
       --section-width: min(45rem, calc(100% - 2 * var(--site-gutter)));
+    }
+  }
+
+  @media (max-width: 600px) and (orientation: portrait) {
+    /* Pull back the homepage portrait so the heron clears the navigation. */
+    .home-page::before {
+      --portrait-fade-end: var(--paper);
+      inset-block: clamp(2rem, 7svh, 3.625rem) clamp(1.75rem, 6svh, 3.125rem);
+      background-position: 78% top;
     }
   }
 }
