@@ -386,14 +386,6 @@ footer {
   footer { width: calc(100% - 2.5rem); }
 }
 
-@media (max-width: 460px) {
-  .nav-links {
-    display: grid;
-    grid-template-columns: repeat(4, max-content);
-    column-gap: 0.35rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -568,6 +560,24 @@ footer {
 
     .pubpage-main.photo-gallery, .essay-page.photo-essay {
       --section-width: min(45rem, calc(100% - 2 * var(--site-gutter)));
+    }
+  }
+
+  @media (max-width: 600px) {
+    :root { scroll-padding-top: 8rem; }
+
+    #mainNav .nav-links {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(max-content, 1fr));
+      gap: .16rem .45rem;
+    }
+
+    #mainNav .nav-links a {
+      display: flex;
+      align-items: center;
+      min-height: 2.05rem;
+      padding-block: .25rem;
+      line-height: 1.3;
     }
   }
 
