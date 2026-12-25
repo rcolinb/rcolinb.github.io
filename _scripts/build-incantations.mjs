@@ -9,6 +9,7 @@ import {
 } from "node:fs/promises";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { applyLayout } from "./layout.mjs";
 import { runInNewContext } from "node:vm";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -106,10 +107,13 @@ function replaceHtmlRegion(source, name, content) {
   const pattern = new RegExp(
     `${start.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[\\s\\S]*?${end.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`,
   );
-  return source.replace(
-    pattern,
-    `${start}${content ? `\n${content}\n` : "\n"}${indent}${end}`,
-  );
+  const lines = content.trimEnd().split("\n");
+  const baseIndent = lines[0].match(/^ */)[0];
+  const block = content ? lines.map(line => {
+    if (!line) return "";
+    return indent + (line.startsWith(baseIndent) ? line.slice(baseIndent.length) : line);
+  }).join("\n") + "\n" : "";
+  return source.replace(pattern, () => `${start}\n${block}${indent}${end}`);
 }
 
 function replaceJsRegion(source, name, content) {
@@ -166,10 +170,10 @@ function homepageWritingFeature(config, dedicatedPageEnabled) {
     ? `<a href="incantations.html">&ldquo;${escapeHtml(config.title)}&rdquo;</a>`
     : `&ldquo;${escapeHtml(config.title)}&rdquo;`;
   return `<div class="hero-prize">
-    <h3 class="hero-prize-title">${title}</h3>
-    <p class="hero-prize-award">${escapeHtml(config.award)}</p>
-    <p class="hero-prize-status">Selected by ${escapeHtml(config.judge)} <span aria-hidden="true">&middot;</span> ${publicationStatus(config)}</p>${action ? `\n    <div class="essay-actions">${action}</div>` : ""}
-  </div>`;
+  <h3 class="hero-prize-title">${title}</h3>
+  <p class="hero-prize-award">${escapeHtml(config.award)}</p>
+  <p class="hero-prize-status">Selected by ${escapeHtml(config.judge)} <span aria-hidden="true">·</span> ${publicationStatus(config)}</p>${action ? `\n  <div class="essay-actions">${action}</div>` : ""}
+</div>`;
 }
 
 
@@ -196,107 +200,17 @@ function incantationsPublication(config) {
   }
 
   if (config.announcementUrl) {
-    publication.announcementUrl = config.announcementUrl;
+    publication.announcementUrl = escapeHtml(config.announcementUrl);
   }
 
   if (config.status === "published" && config.publicationUrl) {
-    publication.url = config.publicationUrl;
-    publication.linkText = `Read &ldquo;${escapeHtml(config.title)}&rdquo; &rarr;`;
+    publication.url = escapeHtml(config.publicationUrl);
   } else if (config.status === "published" && config.purchaseUrl) {
-    publication.url = config.purchaseUrl;
-    publication.linkText = "Order the issue &rarr;";
+    publication.url = escapeHtml(config.purchaseUrl);
+    publication.access = "Order the issue";
   }
 
   return `  ${JSON.stringify(publication)},`;
-}
-
-function publicationItemHtml(publication) {
-  const id = publication.id ? ` id="${escapeHtml(publication.id)}"` : "";
-  const titleEnd = publication.citation ? ".&rdquo;" : "&rdquo;";
-  const titleText = `&ldquo;${publication.title}${titleEnd}`;
-  const titleHtml = publication.url
-    ? `<span class="pub-title"><a href="${escapeHtml(publication.url)}" target="_blank" rel="noopener">${titleText}</a></span>`
-    : `<span class="pub-title">${titleText}</span>`;
-  const publicationHtml = publication.citation
-    ? `<span class="pub-citation">${publication.citation}</span>`
-    : `<span class="pub-venue">${publication.venue}</span>
-        <span class="pub-year"> &middot; ${publication.date}</span>`;
-  const separator = publication.citation ? " " : " &middot;\n        ";
-  const note = publication.note
-    ? `\n        <div class="pub-note">${publication.note}</div>`
-    : "";
-  const awardNote = publication.awardNote
-    ? `\n        <div class="pub-note pub-award-note">${publication.awardNote}</div>`
-    : "";
-  const announcement = publication.announcementUrl
-    ? `\n        <a class="pub-link pub-announcement-link" href="${escapeHtml(publication.announcementUrl)}" target="_blank" rel="noopener" aria-label="View the announcement for &ldquo;${publication.title}&rdquo;">Announcement &rarr;</a>`
-    : "";
-  // Descriptive accessible name; keep this rule in sync with pubItem() in
-  // publications.js and the hand-authored pub-link anchors in the HTML.
-  const linkText = publication.linkText || "Read &rarr;";
-  const linkBase = linkText.replace(/\s*&rarr;\s*$/, "");
-  const quotedTitle = `&ldquo;${publication.title}&rdquo;`;
-  const linkLabel = linkBase.includes(quotedTitle) ? linkBase : `${linkBase} ${quotedTitle}`;
-  const publicationLink = publication.url
-    ? `\n        <a class="pub-link" href="${escapeHtml(publication.url)}" target="_blank" rel="noopener" aria-label="${linkLabel}">${linkText}</a>`
-    : "";
-
-  return `      <div class="publication-item"${id}>
-        ${titleHtml}${separator}${publicationHtml}${note}${awardNote}${announcement}${publicationLink}
-      </div>`;
-}
-
-function readPublicationsData(source) {
-  const sandbox = { window: {} };
-  runInNewContext(source, sandbox);
-  return sandbox.window.PUBLICATIONS;
-}
-
-function publicationsListHtml(publications) {
-  // Creative nonfiction leads; keep in sync with renderFullList in publications.js.
-  const genres = [
-    { key: "cnf", label: "Creative Nonfiction" },
-    { key: "poetry", label: "Poetry" },
-    { key: "fiction", label: "Fiction" },
-  ];
-  const statuses = [
-    { key: "published", label: "Published" },
-    { key: "forthcoming", label: "Forthcoming" },
-  ];
-
-  return genres
-    .map((genre) => {
-      const items = publications.filter((item) => item.genre === genre.key);
-      if (!items.length) return "";
-      const groups = statuses
-        .map((status) => {
-          const matching = items.filter((item) => item.status === status.key);
-          if (!matching.length) return "";
-          return `      <p class="pub-status-label">${status.label}</p>
-${matching.map(publicationItemHtml).join("\n")}`;
-        })
-        .filter(Boolean)
-        .join("\n");
-      return `    <section class="work-category reveal" aria-labelledby="${genre.key}-heading">
-      <h2 class="work-category-title" id="${genre.key}-heading">${genre.label}</h2>
-${groups}
-    </section>`;
-    })
-    .filter(Boolean)
-    .join("\n");
-}
-
-function selectedWorkHtml(publications) {
-  const genres = [
-    { key: "cnf", label: "Essays" },
-    { key: "poetry", label: "Poetry" },
-    { key: "fiction", label: "Fiction" },
-  ];
-  return genres.map((genre) => {
-    const items = publications.filter((item) => item.selected && item.genre === genre.key);
-    if (!items.length) return "";
-    return `        <p class="pub-status-label">${genre.label}</p>\n${items.map(publicationItemHtml).join("\n")}`;
-  }).filter(Boolean).join("\n");
 }
 
 function publicationDetailSections(config) {
@@ -356,18 +270,8 @@ function dedicatedPage(config) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 ${generatedPageMarker}
-<!-- Google Analytics -->
-<link rel="preconnect" href="https://www.googletagmanager.com">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-X88EXVCJZJ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-X88EXVCJZJ');
-</script>
-
 <title>&ldquo;${escapeHtml(config.title)}&rdquo; | Colin Blenis</title>
-<meta name="theme-color" content="#fdfdfb">
+<meta name="theme-color" content="#10162b">
 <meta name="description" content="Winner of the 2026 Indiana Review Creative Nonfiction Prize, selected by Ross Gay.">
 <link rel="canonical" href="https://rcblenis.com/incantations.html">
 
@@ -384,13 +288,13 @@ ${generatedPageMarker}
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Colin Blenis — Nursing scholarship and writing">
+<meta property="og:image:alt" content="Colin Blenis — Nursing, writing and photography">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="&ldquo;${escapeHtml(config.title)}&rdquo; | Colin Blenis">
 <meta name="twitter:description" content="Winner of the 2026 Indiana Review Creative Nonfiction Prize, selected by Ross Gay.">
 <meta name="twitter:image" content="https://rcblenis.com/social-card.jpg">
-<meta name="twitter:image:alt" content="Colin Blenis — Nursing scholarship and writing">
+<meta name="twitter:image:alt" content="Colin Blenis — Nursing, writing and photography">
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -398,19 +302,7 @@ ${generatedPageMarker}
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<nav id="mainNav" aria-label="Main">
-  <a class="nav-name" href="index.html">Colin Blenis</a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="research.html">Research</a></li>
-    <li><a href="index.html#teaching">Teaching</a></li>
-    <li><a href="publications.html">Writing</a></li>
-    <li><a href="incantations.html" class="active" aria-current="page">Incantations</a></li>
-    <li><a href="photography/">Photography</a></li>
-    <li><a href="index.html#about">About</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
-  </ul>
-</nav>
+<nav id="mainNav"></nav>
 
 <main id="main" class="essay-page" tabindex="-1">
   <article class="section-content essay-page-content">
@@ -433,18 +325,7 @@ ${optionalSectionsMarkup}
   </article>
 </main>
 
-<footer>
-  <nav class="footer-links" aria-label="Footer">
-    <a href="research.html">Research</a>
-    <a href="index.html#teaching">Teaching</a>
-    <a href="publications.html">Writing</a>
-    <a href="photography/">Photography</a>
-    <a href="https://orcid.org/0000-0002-8751-9854" target="_blank" rel="noopener">ORCID</a>
-    <a href="RCBlenis_CV.pdf">CV (PDF)</a>
-    <a href="index.html#contact">Contact</a>
-  </nav>
-  <p>&copy; 2026 Colin Blenis. All rights reserved. Views expressed here are my own.</p>
-</footer>
+<footer></footer>
 
 <script src="site.js"></script>
 
@@ -506,7 +387,7 @@ function updateMetaContent(source, id, content) {
 }
 
 async function copyProductionSnapshot(dedicatedPageEnabled) {
-  const output = join(root, "_site");
+  const output = join(root, snapshotName);
   const publicPaths = [
     "404.html",
     "CNAME",
@@ -521,6 +402,10 @@ async function copyProductionSnapshot(dedicatedPageEnabled) {
     "publications.js",
     "photography",
     "research.html",
+    "research.css",
+    "teaching.html",
+    "writing.css",
+    "cardiac/index.html",
     "RCBlenis_CV.pdf",
     "RCBlenis_bio.txt",
     "styles.css",
@@ -539,8 +424,12 @@ async function copyProductionSnapshot(dedicatedPageEnabled) {
       recursive: sourceStat.isDirectory(),
     });
   }
+  if (snapshotName === "_preview") {
+    await cp(join(root, "_scripts", "sizes.html"), join(output, "sizes.html"));
+  }
 }
 
+const snapshotName = process.argv.includes("--preview") ? "_preview" : "_site";
 const configArgument = argumentValue("config");
 const configPath = configArgument
   ? isAbsolute(configArgument)
@@ -560,22 +449,24 @@ if (requestedStatus) {
 
 const visible = config.status !== "hidden";
 const dedicatedPageEnabled = visible && config.dedicatedPage;
-const navItem = dedicatedPageEnabled
-  ? '    <li><a href="incantations.html">Incantations</a></li>'
-  : "";
 const scholarshipDescription =
-  "Colin Blenis is a nurse educator, researcher, and writer based in Atlanta. His scholarship explores nursing education, ethics, memory, and the health humanities.";
+  "Colin Blenis is a nurse educator, writer, and photographer in Atlanta. Explore his nursing research, teaching, essays, poems, and photography.";
 
 let indexHtml = await readFile(join(root, "index.html"), "utf8");
-indexHtml = replaceHtmlRegion(indexHtml, "INCANTATIONS_NAV", navItem);
 indexHtml = replaceHtmlRegion(
   indexHtml,
   "INCANTATIONS_HERO",
   visible ? homepageWritingFeature(config, dedicatedPageEnabled) : defaultHeroContent(),
 );
-// Legacy award-specific editor resources remain empty. The general short bio
-// and downloads live in the hand-authored Contact section.
+// Keep the editor copy and downloadable version identical in each release state.
 indexHtml = replaceHtmlRegion(indexHtml, "INCANTATIONS_EDITOR_RESOURCES", "");
+const editorBio = [
+  "Colin Blenis is a writer, photographer, and assistant professor of nursing at Chamberlain University in Atlanta. He studies clinical judgment, memory, and the ethics of care.",
+  visible && `His essay “${config.title}” won the 2026 Indiana Review Creative Nonfiction Prize.`,
+  "River Teeth nominated his essay “The Net” for a Pushcart Prize. His writing has also appeared in JAMA, the American Journal of Nursing, and The Massachusetts Review. His photographs have appeared in Blue Mesa Review, rvr trsh, and FLARE Magazine. More at rcblenis.com",
+].filter(Boolean).join(" ");
+indexHtml = replaceHtmlRegion(indexHtml, "EDITOR_BIO", `<p>${escapeHtml(editorBio)}</p>`);
+await writeIfChanged(join(root, "RCBlenis_bio.txt"), editorBio + "\n");
 indexHtml = updateMetaContent(
   indexHtml,
   "site-description",
@@ -600,24 +491,33 @@ publicationsJs = replaceJsRegion(
   visible ? incantationsPublication(config) : "",
 );
 await writeIfChanged(join(root, "publications.js"), publicationsJs);
-indexHtml = replaceHtmlRegion(indexHtml, "SELECTED_WORK", selectedWorkHtml(readPublicationsData(publicationsJs)));
-await writeIfChanged(join(root, "index.html"), indexHtml);
+// Use the browser's rendering functions to pre-render the same archive for
+// visitors without JavaScript, search crawlers and direct links.
+const publications = { window: {} };
+runInNewContext(publicationsJs, publications);
+indexHtml = replaceHtmlRegion(indexHtml, "SELECTED_WORK", publications.selectedWorkHtml());
+await writeIfChanged(join(root, "index.html"), applyLayout(indexHtml, "index.html", dedicatedPageEnabled));
 
 let publicationsHtml = await readFile(join(root, "publications.html"), "utf8");
-publicationsHtml = replaceHtmlRegion(publicationsHtml, "INCANTATIONS_NAV", navItem);
 publicationsHtml = replaceHtmlRegion(
   publicationsHtml,
   "PUBLICATIONS_LIST",
-  publicationsListHtml(readPublicationsData(publicationsJs)),
+  publications.publicationsListHtml(),
 );
-await writeIfChanged(join(root, "publications.html"), publicationsHtml);
+await writeIfChanged(join(root, "publications.html"), applyLayout(publicationsHtml, "publications.html", dedicatedPageEnabled));
+
+for (const page of ["research.html", "teaching.html", "photography/index.html", "photography/sand-and-spirit/index.html"]) {
+  const path = join(root, page);
+  const source = await readFile(path, "utf8");
+  await writeIfChanged(path, applyLayout(source, page, dedicatedPageEnabled));
+}
 
 const incantationsPath = join(root, "incantations.html");
 if (dedicatedPageEnabled) {
-  await writeIfChanged(incantationsPath, dedicatedPage(config));
+  await writeIfChanged(incantationsPath, applyLayout(dedicatedPage(config), "incantations.html", true));
 } else {
   await removeGeneratedPage(incantationsPath);
 }
 
 await copyProductionSnapshot(dedicatedPageEnabled);
-console.log(`Built the ${config.status} state in ${join(root, "_site")}.`);
+console.log(`Built the ${config.status} state in ${join(root, snapshotName)}.`);

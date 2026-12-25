@@ -5,8 +5,9 @@ Serves the repository root on http://localhost:4173 without ever calling
 os.getcwd(), so it runs even when spawned with an inaccessible working
 directory (e.g. sandboxed preview harnesses). Usage:
 
-    python3 _scripts/serve.py [port]
+    python3 _scripts/serve.py [port] [--preview]
 """
+import argparse
 import os
 import sys
 from functools import partial
@@ -17,7 +18,15 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 _here = os.path.dirname(__file__) or "."
 ROOT = os.path.normpath(os.path.join(_here, ".."))
 
-PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 4173
+parser = argparse.ArgumentParser(description="Serve the local website on loopback.")
+parser.add_argument("port", type=int, nargs="?", default=4173)
+parser.add_argument("--preview", action="store_true", help="Serve only the built preview")
+options = parser.parse_args()
+PORT = options.port
+if options.preview:
+    ROOT = os.path.join(ROOT, "_preview")
+    if not os.path.isfile(os.path.join(ROOT, "index.html")):
+        sys.exit("Build the preview with node _scripts/build-incantations.mjs --preview first.")
 
 
 class Handler(SimpleHTTPRequestHandler):

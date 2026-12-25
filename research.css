@@ -1,0 +1,163 @@
+.research-page {
+  --section-space: clamp(2.75rem, 6vw, 6rem);
+  --entry-space: clamp(1.5rem, 2.8vw, 2.75rem);
+  overflow-wrap: anywhere;
+}
+
+.research-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.research-areas,
+.research-publications {
+  padding-block: var(--section-space);
+}
+
+.research-page h2 {
+  font-size: clamp(2.1rem, 3.5vw, 3.6rem);
+}
+
+.research-intro p {
+  margin-top: 1.5rem;
+  max-width: 40ch;
+  color: #d9dce5;
+}
+
+.research-questions section + section {
+  border-top: 1px solid #ffffff40;
+  margin-top: calc(var(--entry-space) - .65rem);
+  padding-top: var(--entry-space);
+}
+
+.research-questions p {
+  font-size: clamp(1.5rem, 2.55vw, 2.45rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  max-width: 39ch;
+  margin: .8rem 0 .55rem;
+  text-wrap: balance;
+}
+
+.research-questions a {
+  display: inline-block;
+  font: 500 .94rem/1.5 var(--sans);
+  padding: .7rem 0;
+  text-underline-offset: .35em;
+  text-decoration-color: var(--gold);
+}
+
+.research-questions a:not(:last-child) {
+  margin-right: 1.5rem;
+}
+
+.research-questions a:hover {
+  color: var(--gold);
+}
+
+.research-publications h2 {
+  padding-bottom: var(--entry-space);
+}
+
+.research-publications .research-spread {
+  border-top: 1px solid var(--border);
+  padding-top: var(--entry-space);
+}
+
+.research-publications h3 {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--bar) + 1.5rem);
+  padding-top: .45rem;
+}
+
+.research-publications .publication-item {
+  padding-bottom: var(--entry-space);
+}
+
+.research-publications .publication-item + .publication-item {
+  border-top: 1px solid var(--border);
+  padding-top: var(--entry-space);
+}
+
+.research-publications .pub-title {
+  font-size: clamp(1.4rem, 2.05vw, 1.94rem);
+  font-weight: 400;
+  line-height: 1.23;
+  letter-spacing: -.022em;
+  text-wrap: pretty;
+}
+
+.research-publications .pub-title a {
+  text-decoration: none;
+}
+
+.research-publications .pub-title a:hover,
+.research-publications article:target .pub-title a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .17em;
+}
+
+.research-publications .pub-title span {
+  font: 400 .68em var(--sans);
+  color: var(--muted);
+}
+
+.research-publications .pub-citation {
+  margin-top: .7rem;
+  font: .94rem/1.6 var(--sans);
+  color: var(--muted);
+}
+
+.research-publications .pub-note {
+  margin-top: .9rem;
+  max-width: 70ch;
+}
+
+@media (max-width: 800px) {
+  .research-spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .research-intro p {
+    margin-top: 1rem;
+    max-width: 55ch;
+  }
+
+  .research-questions a:not(:last-child) {
+    margin-right: 0;
+    display: block;
+    width: fit-content;
+  }
+
+  .research-publications .research-spread {
+    gap: 1.25rem;
+  }
+
+  .research-publications h3 {
+    position: static;
+    padding-top: 0;
+  }
+}
+
+@media print {
+  .research-spread {
+    display: block;
+  }
+
+  .research-publications h3 {
+    position: static;
+    margin-bottom: 1rem;
+  }
+
+  .research-intro p,
+  .research-questions .label {
+    color: inherit;
+  }
+
+  .research-publications article {
+    break-inside: avoid;
+  }
+}

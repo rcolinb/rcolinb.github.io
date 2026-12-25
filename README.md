@@ -1,55 +1,47 @@
-# R.C. Blenis — scholarship and writing
+# Colin Blenis | Nursing, writing and photography
 
-This is a dependency-free static site published through GitHub Pages.
+The site is static HTML, CSS and JavaScript, published through GitHub Pages.
 
 ## Local preview
 
 ```sh
-python3 _scripts/serve.py
+node _scripts/build-incantations.mjs --preview
+python3 _scripts/serve.py 8873 --preview
 ```
 
-Serves the site root at http://localhost:4173 (optional port argument),
-including the custom 404 page. Uses only the Python standard library.
+Open http://127.0.0.1:8873/ on this computer. Use
+http://127.0.0.1:8873/sizes.html to preview phone and tablet widths.
+The build updates generated
+sections in the source pages and assembles the public files in an ignored
+`_preview/` folder. Rebuild after edits and refresh the browser. The server
+binds to loopback. The preview excludes `outputs/` and private working files.
+Keep assessment materials outside the website repository.
 
-## Pages and the hand-sync rule
+## Editing the site
 
-- `index.html` — home (introduction, Selected Scholarship, Teaching, Selected Writing, About, Contact)
-- `publications.html` — the creative record, labeled **Writing** in the nav
-  and H1 (the URL is deliberately unchanged; GitHub Pages has no server
-  redirects)
-- `research.html` — static academic page; the build does not process it, it
-  only copies it into `_site`
-- `_drafts/teaching.html` — archived, detailed Teaching draft; the public
-  Teaching section is now on the homepage. Underscore directories are not
-  deployed by GitHub Pages.
-- `RCBlenis_CV.pdf` — public CV, refreshed October 2, 2026 from the revised
-  September 28 file; phone and license
-  numbers removed from the supplied original, with the remaining text and
-  hyperlinks preserved. Replace this file when updating the public CV.
-- `RCBlenis_bio.txt` — short third-person biography for editors and event
-  organizers; keep it in sync with the expandable text under Contact.
-- `404.html` — shared manuscript styling with root-relative assets; `/cardiac/` — built teaching artifact, currently
-  unlinked from the site
+- `index.html` contains the heron introduction, selected work, a photo and
+  research pairing, a teaching exercise, About and Contact. Edit `editorBio`
+  in `_scripts/build-incantations.mjs` to update both Contact and
+  `RCBlenis_bio.txt`. Keep the downloadable `RCBlenis_CV.pdf` redacted.
+- `research.html` contains the research questions and scholarly citations.
+  Keep the homepage's selected paper in sync with this list.
+- `teaching.html` hosts the observation exercise, links to the built
+  `cardiac/index.html` simulator and describes the classroom practice.
+- `publications.html` is the Writing page. Edit `publications.js` to
+  change archive entries and the homepage's writing selections. The
+  Incantations prize entry is managed in `_incantations.json`.
+- `photography/index.html` and `photography/sand-and-spirit/index.html`
+  hold the gallery and photo essay. Keep responsive image sources,
+  captions and alternative text in sync. Preserve links to individual
+  photographs and update the small homepage triptych when the series changes.
+- `_scripts/layout.mjs` generates the common navigation and footer.
+  The build also regenerates the marked sections and profile metadata.
+  The HTML includes the navigation and archive even without JavaScript.
+- `styles.css` contains the shared styles, homepage and Teaching layouts.
+  Section-specific stylesheets live alongside their pages. `site.js`
+  handles the compact menu and enables analytics on the live domain.
 
-The generated regions (`INCANTATIONS_NAV`, `INCANTATIONS_HERO`,
-`INCANTATIONS_EDITOR_RESOURCES`, `PUBLICATIONS_LIST`, `SELECTED_WORK`,
-`INCANTATIONS_PUBLICATION`) and the `person-jsonld` block are maintained by
-`_scripts/build-incantations.mjs`. Edit `publications.js` for writing records
-and homepage selections, then run the build to update both pages. If Node is not on PATH, invoke the script using the absolute path to an
-available Node executable.
-
-The homepage's four selected scholarly publications are maintained by hand;
-keep their citations and links in sync with `research.html`. The selection
-covers nursing education (ANS), memory and communication (JAPNA), the
-ethics of care and technology (JAN), and pain recognition (Nursing Philosophy).
-Academic citations include authors and available publication
-details, retain known online dates in their `time` elements, and use “View
-publication” links. Accepted work is labeled “In press”; manuscripts under
-review remain in the CV. ORCID appears once per page, in the footer.
-
-`site.js` provides publication-list fallbacks. Content and navigation
-work without JavaScript; the navigation remains visible on mobile. Teaching
-links point to `index.html#teaching` across pages and in the essay template.
+## Earlier changes
 
 ### September 2026 refresh
 
@@ -108,29 +100,25 @@ checked against publisher-deposited Crossref records on October 2. The public
 CV was refreshed from the user's revised file with the same contact redactions;
 Teaching now uses its updated “course lead” wording.
 
-### Shared-link image
+## Shared-link images
 
-`social-card.jpg` is the 1200 × 630 typographic preview used by all main pages
-and the optional essay template. Its filename differs from the original
-portrait so existing social-preview caches can recognize the new asset.
-Open Graph and Twitter metadata include its dimensions or descriptive alt text.
-The original `og-image.jpg` portrait is retained in the repository.
-
-To regenerate the card on macOS using system fonts and Core Graphics:
+The homepage, Writing and Teaching use photographs in their social previews.
+Research uses the 1200 × 630 typographic `social-card.jpg`. Regenerate that
+card on macOS with system fonts and Core Graphics.
 
 ```sh
 swift _scripts/build-social-card.swift
 ```
 
-The regular site build copies the rendered JPEG; it does not require Swift.
+The regular site build copies the rendered JPEG and runs without Swift.
 
 ## Incantations release states
 
-The essay update is controlled in one place: `_incantations.json`.
+Edit `_incantations.json` to update the essay.
 
 - `"status": "hidden"` removes the homepage prize feature, publication entry,
   structured-data award, and `incantations.html`.
-- `"status": "announced"` adds the prize feature within Selected Writing, the
+- `"status": "announced"` adds the prize feature within Selected work, the
   forthcoming publication entry and award metadata.
 - `"status": "published"` changes the copy and actions to the publication
   state and enables the optional citation, judge quotation, excerpt, and
@@ -140,21 +128,21 @@ The essay update is controlled in one place: `_incantations.json`.
 there is enough authorized material for a standalone essay page. Leave `issue`
 empty until Indiana Review confirms the exact issue designation.
 
-After editing the configuration, run:
+Rebuild after editing the configuration.
 
 ```sh
-node _scripts/build-incantations.mjs
+node _scripts/build-incantations.mjs --preview
 ```
 
-The command updates the deployable root files and creates an ignored `_site`
-snapshot for local review. Commit the updated root files, not `_site`.
+The default build replaces the legacy `_site/` snapshot, which has tracked
+files. Use `--preview` for local review to leave that directory alone.
 
-For local state checks without changing the configured status, use:
+Test each state locally without changing the configuration file.
 
 ```sh
-node _scripts/build-incantations.mjs --status=announced
-node _scripts/build-incantations.mjs --status=published
-node _scripts/build-incantations.mjs
+node _scripts/build-incantations.mjs --preview --status=announced
+node _scripts/build-incantations.mjs --preview --status=published
+node _scripts/build-incantations.mjs --preview
 ```
 
 The last command restores the configured state.

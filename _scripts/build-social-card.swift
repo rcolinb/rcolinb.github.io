@@ -18,7 +18,7 @@ let context = CGContext(
 func color(_ red: CGFloat, _ green: CGFloat, _ blue: CGFloat) -> CGColor {
     CGColor(srgbRed: red / 255, green: green / 255, blue: blue / 255, alpha: 1)
 }
-context.setFillColor(color(253, 253, 251))
+context.setFillColor(color(16, 22, 43))
 context.fill(CGRect(x: 0, y: 0, width: width, height: height))
 
 func centered(_ text: String, fontName: String, size: CGFloat, color: CGColor, top: CGFloat) {
@@ -36,13 +36,13 @@ func centered(_ text: String, fontName: String, size: CGFloat, color: CGColor, t
 }
 
 // The rules echo the website's running head and generous page margins.
-context.setFillColor(color(222, 223, 216))
+context.setFillColor(color(83, 92, 109))
 context.fill(CGRect(x: 96, y: 533, width: 1008, height: 1))
 context.fill(CGRect(x: 96, y: 96, width: 1008, height: 1))
 
-centered("Colin Blenis", fontName: "Georgia", size: 68, color: color(37, 39, 36), top: 219)
-centered("Nursing scholarship & writing", fontName: "Georgia-Italic", size: 29, color: color(100, 102, 95), top: 321)
-centered("rcblenis.com", fontName: "Helvetica", size: 21, color: color(100, 102, 95), top: 465)
+centered("Colin Blenis", fontName: "Georgia", size: 80, color: color(247, 244, 237), top: 204)
+centered("Nursing, writing & photography", fontName: "Georgia-Italic", size: 35, color: color(241, 212, 163), top: 321)
+centered("rcblenis.com", fontName: "Helvetica", size: 21, color: color(241, 212, 163), top: 465)
 
 let image = context.makeImage()!
 let destination = CGImageDestinationCreateWithURL(URL(fileURLWithPath: output) as CFURL, UTType.jpeg.identifier as CFString, 1, nil)!

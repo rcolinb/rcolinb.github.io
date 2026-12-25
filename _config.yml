@@ -1,4 +1,6 @@
 exclude:
+  - outputs
+  - _preview
   - _incantations.json
   - _scripts
   - _drafts

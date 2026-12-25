@@ -4,18 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Google Analytics -->
-<link rel="preconnect" href="https://www.googletagmanager.com">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-X88EXVCJZJ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-X88EXVCJZJ');
-</script>
-
 <title>Writing — Colin Blenis</title>
-<meta name="theme-color" content="#0b1523">
+<meta name="theme-color" content="#10162b">
 <meta name="description" content="Essays, poetry, and fiction by Colin Blenis, published or forthcoming in the Massachusetts Review, JAMA, River Teeth, Fourth Genre, the American Journal of Nursing, Pulse, and elsewhere.">
 <link rel="canonical" href="https://rcblenis.com/publications.html">
 
@@ -30,20 +20,21 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rcblenis.com/publications.html">
 <meta property="og:site_name" content="Colin Blenis">
-<meta property="og:image" content="https://rcblenis.com/social-card.jpg">
+<meta property="og:image" content="https://rcblenis.com/photography/images/zojo-ji-feature.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Colin Blenis — Nursing scholarship and writing">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="Sunlight crosses the stone floor at Zōjō-ji in Tokyo.">
 
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Writing — Colin Blenis">
 <meta name="twitter:description" content="Creative nonfiction, poetry, and fiction at the intersection of nursing, contemplative practice, and the ethics of attention.">
-<meta name="twitter:image" content="https://rcblenis.com/social-card.jpg">
-<meta name="twitter:image:alt" content="Colin Blenis — Nursing scholarship and writing">
+<meta name="twitter:image" content="https://rcblenis.com/photography/images/zojo-ji-feature.jpg">
+<meta name="twitter:image:alt" content="Sunlight crosses the stone floor at Zōjō-ji in Tokyo.">
 
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="writing.css">
 </head>
 <body>
 
@@ -51,195 +42,197 @@
 
 <!-- ═══ NAVIGATION ═══ -->
 
-<nav id="mainNav" aria-label="Main">
-  <a class="nav-name" href="index.html">Colin Blenis</a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="index.html">Home</a></li>
+<nav id="mainNav" class="bar night wrap" aria-label="Main">
+  <a class="brand" href="index.html" aria-label="Colin Blenis, home">Colin Blenis</a>
+  <ul id="navLinks" class="nav-links">
     <li><a href="research.html">Research</a></li>
-    <li><a href="index.html#teaching">Teaching</a></li>
-    <li><a href="publications.html" class="active" aria-current="page">Writing</a></li>
-    <!-- INCANTATIONS_NAV:START -->
-    <!-- INCANTATIONS_NAV:END -->
+    <li><a href="teaching.html">Teaching</a></li>
+    <li><a href="publications.html" aria-current="page">Writing</a></li>
     <li><a href="photography/">Photography</a></li>
     <li><a href="index.html#about">About</a></li>
     <li><a href="index.html#contact">Contact</a></li>
+    <li><a class="cv" href="RCBlenis_CV.pdf" aria-label="CV (PDF)">CV <span aria-hidden="true">↗</span></a></li>
   </ul>
 </nav>
 
 <!-- ═══ PUBLICATIONS ═══ -->
 
-<main id="work" class="pubpage-main" tabindex="-1">
-  <div class="section-content">
-    <div class="pubpage-header reveal">
-      <a class="back-home" href="index.html">&larr; Home</a>
-      <h1 class="section-title">Writing</h1>
-      <p class="section-subtitle">Creative nonfiction, poetry &amp; fiction</p>
+<main id="work" class="writing" tabindex="-1">
+  <header class="page-head wrap">
+    <div class="writing-intro">
+      <div>
+        <h1>Writing</h1>
+        <p class="deck">I write essays, poems, and fiction about care, memory, and the stories people tell about their lives.</p>
+      </div>
+      <a class="writing-feature" href="photography/sand-and-spirit/">
+        <img src="photography/sand-and-spirit/images/two-monks-640.jpg"
+             srcset="photography/sand-and-spirit/images/two-monks-640.jpg 640w,
+                     photography/sand-and-spirit/images/two-monks-1120.jpg 1120w"
+             sizes="(max-width: 720px) 42vw, (max-width: 1440px) 19vw, 275px"
+             width="640" height="480" alt="Two monks leaning over the edge of a sand mandala.">
+        <span>
+          <span class="label">Photo essay</span>
+          <span class="writing-feature-title">Sand &amp; Spirit <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
     </div>
-
-    <nav class="page-jumps" aria-label="Writing categories">
+    <nav class="jump-links" aria-label="Writing categories">
       <a href="#cnf-heading">Essays</a>
       <a href="#poetry-heading">Poetry</a>
       <a href="#fiction-heading">Fiction</a>
+      <a href="photography/#published">Published photographs</a>
       <a href="#the-texture-of-it">Newsletter</a>
     </nav>
+  </header>
 
-    <section class="newsletter-feature" id="the-texture-of-it" aria-labelledby="newsletter-heading">
-      <h2 id="newsletter-heading">Incantations</h2>
-      <p>Essays and photographs about nursing, teaching, and what we notice.</p>
-      <div class="feature-links">
-        <a class="text-link" href="https://rcblenis.substack.com/p/the-work-of-paying-attention">Read “The Work of Paying Attention”</a>
-        <a class="text-link" href="https://rcblenis.substack.com/archive">Browse the archive</a>
-        <a class="text-link newsletter-subscribe" href="https://rcblenis.substack.com/subscribe">Subscribe on Substack</a>
-      </div>
-    </section>
-
-    <!-- The full record is generated here from publications.js for crawlability. -->
-    <div id="pub-list-full">
-      <!-- PUBLICATIONS_LIST:START -->
-    <section class="work-category reveal" aria-labelledby="cnf-heading">
+  <!-- The full record is generated here from publications.js for crawlability. -->
+  <div class="wrap" id="pub-list-full">
+    <!-- PUBLICATIONS_LIST:START -->
+    <section class="work-category" aria-labelledby="cnf-heading">
       <h2 class="work-category-title" id="cnf-heading">Creative Nonfiction</h2>
-      <p class="pub-status-label">Published</p>
-      <div class="publication-item" id="the-net">
-        <span class="pub-title"><a href="https://doi.org/10.1353/rvt.2026.a1008990" target="_blank" rel="noopener">&ldquo;The Net&rdquo;</a></span> &middot;
-        <span class="pub-venue">River Teeth: A Journal of Nonfiction Narrative</span>
-        <span class="pub-year"> &middot; Vol. 28, No. 1, Fall 2026, pp. 9–19</span>
-        <div class="pub-note pub-award-note">Nominated for a Pushcart Prize by River Teeth</div>
-        <a class="pub-link" href="https://doi.org/10.1353/rvt.2026.a1008990" target="_blank" rel="noopener" aria-label="Read &ldquo;The Net&rdquo; on Project MUSE">Read &ldquo;The Net&rdquo; on Project MUSE &rarr;</a>
+      <div class="pub-group">
+        <h3 class="pub-status-label">Published</h3>
+        <div class="publication-item" id="the-net">
+          <span class="pub-title"><a href="https://doi.org/10.1353/rvt.2026.a1008990">“The Net”</a></span>
+          <span class="pub-venue">River Teeth: A Journal of Nonfiction Narrative</span><span class="pub-year"> · Vol. 28, No. 1, Fall 2026, pp. 9–19</span>
+          <div class="pub-note">Project MUSE</div>
+          <div class="pub-note pub-award-note">Nominated for a Pushcart Prize by River Teeth</div>
+        </div>
+        <div class="publication-item">
+          <span class="pub-title"><a href="https://doi.org/10.1097/ajn.0000000000000289">“The Body Knows First”</a></span>
+          <span class="pub-venue">American Journal of Nursing</span><span class="pub-year"> · Vol. 126, No. 5, May 2026, p. 19</span>
+          <div class="pub-note">Art of Nursing</div>
+        </div>
+        <div class="publication-item">
+          <span class="pub-title"><a href="https://www.westtradereview.com/onlineexclusiveW25Blenis.html">“The Thread You Follow”</a></span>
+          <span class="pub-venue">West Trade Review</span><span class="pub-year"> · Vol. 16, Winter 2025</span>
+          <div class="pub-note">Reprinted in <em>A Brand New Word in the End Drops Out</em> (Iron Oak Editions, 2026).</div>
+        </div>
       </div>
-      <div class="publication-item">
-        <span class="pub-title"><a href="https://journals.lww.com/ajnonline/citation/2026/05000/the_body_knows_first.14.aspx" target="_blank" rel="noopener">&ldquo;The Body Knows First&rdquo;</a></span> &middot;
-        <span class="pub-venue">American Journal of Nursing</span>
-        <span class="pub-year"> &middot; Vol. 126.5, May 2026</span>
-        <a class="pub-link" href="https://journals.lww.com/ajnonline/citation/2026/05000/the_body_knows_first.14.aspx" target="_blank" rel="noopener" aria-label="Read &ldquo;The Body Knows First&rdquo;">Read &rarr;</a>
-      </div>
-      <div class="publication-item">
-        <span class="pub-title"><a href="https://www.westtradereview.com/onlineexclusiveW25Blenis.html" target="_blank" rel="noopener">&ldquo;The Thread You Follow&rdquo;</a></span> &middot;
-        <span class="pub-venue">West Trade Review</span>
-        <span class="pub-year"> &middot; January 2026</span>
-        <a class="pub-link" href="https://www.westtradereview.com/onlineexclusiveW25Blenis.html" target="_blank" rel="noopener" aria-label="Read &ldquo;The Thread You Follow&rdquo;">Read &rarr;</a>
-      </div>
-      <p class="pub-status-label">Forthcoming</p>
-      <div class="publication-item">
-        <span class="pub-title">&ldquo;Incantations&rdquo;</span> &middot;
-        <span class="pub-venue">Indiana Review</span>
-        <span class="pub-year"> &middot; Forthcoming</span>
-        <div class="pub-note pub-award-note">Winner of the 2026 Indiana Review Creative Nonfiction Prize, selected by Ross Gay</div>
-        <a class="pub-link pub-announcement-link" href="https://www.instagram.com/p/DbGP1PPkadH/?img_index=1" target="_blank" rel="noopener" aria-label="View the announcement for &ldquo;Incantations&rdquo;">Announcement &rarr;</a>
-      </div>
-      <div class="publication-item">
-        <span class="pub-title">&ldquo;Without Identifiable Antecedent&rdquo;</span> &middot;
-        <span class="pub-venue">Fourth Genre: Explorations in Nonfiction</span>
-        <span class="pub-year"> &middot; Forthcoming</span>
-      </div>
-      <div class="publication-item">
-        <span class="pub-title">&ldquo;Holding&rdquo;</span> &middot;
-        <span class="pub-venue">American Journal of Nursing</span>
-        <span class="pub-year"> &middot; Forthcoming</span>
-        <div class="pub-note">Reflections</div>
+      <div class="pub-group">
+        <h3 class="pub-status-label">Forthcoming</h3>
+        <div class="publication-item">
+          <span class="pub-title">“Incantations”</span>
+          <span class="pub-venue">Indiana Review</span><span class="pub-year"> · Forthcoming, Winter 2026/27</span>
+          <div class="pub-note pub-award-note">Winner of the 2026 Indiana Review Creative Nonfiction Prize, selected by Ross Gay</div>
+          <a class="pub-link pub-announcement-link" href="https://www.instagram.com/p/DbGP1PPkadH/?img_index=1" aria-label="View the announcement for “Incantations”">Announcement ↗</a>
+        </div>
+        <div class="publication-item">
+          <span class="pub-title">“Without Identifiable Antecedent”</span>
+          <span class="pub-venue">Fourth Genre: Explorations in Nonfiction</span><span class="pub-year"> · Forthcoming, Vol. 29, No. 1, Spring 2027</span>
+        </div>
+        <div class="publication-item">
+          <span class="pub-title">“Holding”</span>
+          <span class="pub-venue">American Journal of Nursing</span><span class="pub-year"> · Forthcoming</span>
+          <div class="pub-note">Reflections</div>
+        </div>
       </div>
     </section>
-    <section class="work-category reveal" aria-labelledby="poetry-heading">
+    <section class="work-category" aria-labelledby="poetry-heading">
       <h2 class="work-category-title" id="poetry-heading">Poetry</h2>
-      <p class="pub-status-label">Published</p>
-      <div class="publication-item">
-        <span class="pub-title"><a href="https://stonecirclereview.com/asterixis/" target="_blank" rel="noopener">&ldquo;Asterixis&rdquo;</a></span> &middot;
-        <span class="pub-venue">Stone Circle Review</span>
-        <span class="pub-year"> &middot; July 2026</span>
-        <a class="pub-link" href="https://stonecirclereview.com/asterixis/" target="_blank" rel="noopener" aria-label="Read &ldquo;Asterixis&rdquo;">Read &rarr;</a>
+      <div class="pub-group">
+        <h3 class="pub-status-label">Published</h3>
+        <div class="publication-item">
+          <span class="pub-title"><a href="https://stonecirclereview.com/asterixis/">“Asterixis”</a></span>
+          <span class="pub-venue">Stone Circle Review</span><span class="pub-year"> · July 2026</span>
+        </div>
+        <div class="publication-item">
+          <span class="pub-title"><a href="https://modernhaiku.org/issue57-2/index.html">“wildfire smoke”</a></span>
+          <span class="pub-venue">Modern Haiku</span><span class="pub-year"> · Vol. 57, No. 2, Summer 2026</span>
+          <div class="pub-note">Print issue</div>
+        </div>
+        <div class="publication-item">
+          <span class="pub-title"><a href="https://massreview.org/wp-content/uploads/2026/06/08_67.2Blenis.pdf">“Camera Review”</a></span>
+          <span class="pub-venue">The Massachusetts Review</span><span class="pub-year"> · Vol. 67, No. 2, Summer 2026</span>
+          <div class="pub-note">Hybrid work (PDF)</div>
+        </div>
+        <div class="publication-item">
+          <span class="pub-title"><a href="https://doi.org/10.1001/jama.2026.1799">“Mechanism of Action”</a></span>
+          <span class="pub-venue">JAMA</span><span class="pub-year"> · Vol. 335, No. 20, May 2026, p. 1820</span>
+        </div>
+        <div class="publication-item">
+          <span class="pub-title"><a href="https://pulsevoices.org/poems/disaster-north/">“Disaster North”</a></span>
+          <span class="pub-venue">Pulse: Voices from the Heart of Medicine</span><span class="pub-year"> · April 2026</span>
+        </div>
+        <div class="publication-item">
+          <span class="pub-title"><a href="https://panoramajournal.org/issues/issue-16-encounters/encounters-rung/">“Rung”</a></span>
+          <span class="pub-venue">Panorama: The Journal of Travel, Place, and Nature</span><span class="pub-year"> · Issue 16, January 2026</span>
+        </div>
+        <div class="publication-item">
+          <span class="pub-title"><a href="https://heavyfeatherreview.org/2026/01/14/tuesdays/">“Tuesdays”</a></span>
+          <span class="pub-venue">Heavy Feather Review</span><span class="pub-year"> · January 2026</span>
+        </div>
+        <div class="publication-item">
+          <span class="pub-title">“morning coffee”</span>
+          <span class="pub-venue">Presence</span><span class="pub-year"> · Issue 83, November 2025, p. 93</span>
+        </div>
+        <div class="publication-item">
+          <span class="pub-title"><a href="https://thedewdrop.org/2025/11/24/dewdrops-autumn-week-8-2/">“stepping away now”</a></span>
+          <span class="pub-venue">The Dewdrop</span><span class="pub-year"> · November 2025</span>
+        </div>
+        <div class="publication-item">
+          <span class="pub-title"><a href="https://wildwillowmagazine.com/wp-content/uploads/2025/11/wwm-issue-4-6.pdf">“Sigyn's Bowl”</a></span>
+          <span class="pub-venue">Wild Willow Magazine</span><span class="pub-year"> · Issue 4, Foxglove, 2025</span>
+          <div class="pub-note">PDF, p. 25</div>
+        </div>
       </div>
-      <div class="publication-item">
-        <span class="pub-title"><a href="https://massreview.org/issue/volume-67-issue-2" target="_blank" rel="noopener">&ldquo;Camera Review&rdquo;</a></span> &middot;
-        <span class="pub-venue">Massachusetts Review</span>
-        <span class="pub-year"> &middot; Vol. 67.2, 2026</span>
-        <a class="pub-link" href="https://massreview.org/issue/volume-67-issue-2" target="_blank" rel="noopener" aria-label="View issue &ldquo;Camera Review&rdquo;">View issue &rarr;</a>
-      </div>
-      <div class="publication-item">
-        <span class="pub-title"><a href="https://doi.org/10.1001/jama.2026.1799" target="_blank" rel="noopener">&ldquo;Mechanism of Action&rdquo;</a></span> &middot;
-        <span class="pub-venue">JAMA</span>
-        <span class="pub-year"> &middot; April 2026</span>
-        <a class="pub-link" href="https://doi.org/10.1001/jama.2026.1799" target="_blank" rel="noopener" aria-label="Read &ldquo;Mechanism of Action&rdquo;">Read &rarr;</a>
-      </div>
-      <div class="publication-item">
-        <span class="pub-title"><a href="https://pulsevoices.org/poems/disaster-north/" target="_blank" rel="noopener">&ldquo;Disaster North&rdquo;</a></span> &middot;
-        <span class="pub-venue">Pulse: Voices from the Heart of Medicine</span>
-        <span class="pub-year"> &middot; April 2026</span>
-        <a class="pub-link" href="https://pulsevoices.org/poems/disaster-north/" target="_blank" rel="noopener" aria-label="Read &ldquo;Disaster North&rdquo;">Read &rarr;</a>
-      </div>
-      <div class="publication-item">
-        <span class="pub-title"><a href="https://panoramajournal.org/issues/issue-16-encounters/encounters-rung/" target="_blank" rel="noopener">&ldquo;Rung&rdquo;</a></span> &middot;
-        <span class="pub-venue">Panorama: Journal of Travel, Place, and Nature</span>
-        <span class="pub-year"> &middot; January 2026</span>
-        <a class="pub-link" href="https://panoramajournal.org/issues/issue-16-encounters/encounters-rung/" target="_blank" rel="noopener" aria-label="Read &ldquo;Rung&rdquo;">Read &rarr;</a>
-      </div>
-      <div class="publication-item">
-        <span class="pub-title"><a href="https://heavyfeatherreview.org/2026/01/14/tuesdays/" target="_blank" rel="noopener">&ldquo;TUESDAYS&rdquo;</a></span> &middot;
-        <span class="pub-venue">Heavy Feather Review</span>
-        <span class="pub-year"> &middot; January 2026</span>
-        <a class="pub-link" href="https://heavyfeatherreview.org/2026/01/14/tuesdays/" target="_blank" rel="noopener" aria-label="Read &ldquo;TUESDAYS&rdquo;">Read &rarr;</a>
-      </div>
-      <div class="publication-item">
-        <span class="pub-title"><a href="https://wildwillowmagazine.com/wp-content/uploads/2025/11/wwm-issue-4-6.pdf" target="_blank" rel="noopener">&ldquo;Sigyn's Bowl&rdquo;</a></span> &middot;
-        <span class="pub-venue">Wild Willow Magazine</span>
-        <span class="pub-year"> &middot; Issue 4, 2025</span>
-        <a class="pub-link" href="https://wildwillowmagazine.com/wp-content/uploads/2025/11/wwm-issue-4-6.pdf" target="_blank" rel="noopener" aria-label="Read in Issue 4, p. 25 (PDF) &ldquo;Sigyn's Bowl&rdquo;">Read in Issue 4, p. 25 (PDF) &rarr;</a>
-      </div>
-      <div class="publication-item">
-        <span class="pub-title"><a href="https://thedewdrop.org/2025/11/24/dewdrops-autumn-week-8-2/" target="_blank" rel="noopener">&ldquo;stepping away now&rdquo;</a></span> &middot;
-        <span class="pub-venue">The Dewdrop</span>
-        <span class="pub-year"> &middot; November 2025</span>
-        <a class="pub-link" href="https://thedewdrop.org/2025/11/24/dewdrops-autumn-week-8-2/" target="_blank" rel="noopener" aria-label="Read &ldquo;stepping away now&rdquo;">Read &rarr;</a>
-      </div>
-      <p class="pub-status-label">Forthcoming</p>
-      <div class="publication-item">
-        <span class="pub-title">&ldquo;Perseveration&rdquo;</span> &middot;
-        <span class="pub-venue">The Examined Life Journal</span>
-        <span class="pub-year"> &middot; Forthcoming, 2026</span>
-      </div>
-      <div class="publication-item">
-        <span class="pub-title">&ldquo;morning coffee&rdquo;</span> &middot;
-        <span class="pub-venue">Presence</span>
-        <span class="pub-year"> &middot; Forthcoming, Issue 83</span>
-      </div>
-      <div class="publication-item">
-        <span class="pub-title">&ldquo;wildfire smoke&rdquo;</span> &middot;
-        <span class="pub-venue">Modern Haiku</span>
-        <span class="pub-year"> &middot; Forthcoming, Issue 57.2</span>
-      </div>
-      <div class="publication-item">
-        <span class="pub-title">&ldquo;Archeological Inheritance&rdquo;</span> &middot;
-        <span class="pub-venue">Flyway: Journal of Writing &amp; Environment</span>
-        <span class="pub-year"> &middot; Forthcoming, 2026</span>
+      <div class="pub-group">
+        <h3 class="pub-status-label">Forthcoming</h3>
+        <div class="publication-item">
+          <span class="pub-title">“Perseveration”</span>
+          <span class="pub-venue">The Examined Life Journal</span><span class="pub-year"> · Forthcoming, Vol. 14</span>
+        </div>
+        <div class="publication-item">
+          <span class="pub-title">“Archeological Inheritance”</span>
+          <span class="pub-venue">Flyway: Journal of Writing &amp; Environment</span><span class="pub-year"> · Forthcoming, Spring 2026 issue</span>
+        </div>
       </div>
     </section>
-    <section class="work-category reveal" aria-labelledby="fiction-heading">
+    <section class="work-category" aria-labelledby="fiction-heading">
       <h2 class="work-category-title" id="fiction-heading">Fiction</h2>
-      <p class="pub-status-label">Published</p>
-      <div class="publication-item">
-        <span class="pub-title"><a href="https://www.feignlit.com/featured/applied-encounter-design-by-rc-blenis" target="_blank" rel="noopener">&ldquo;Applied Encounter Design&rdquo;</a></span> &middot;
-        <span class="pub-venue">Feign</span>
-        <span class="pub-year"> &middot; 2026</span>
-        <a class="pub-link" href="https://www.feignlit.com/featured/applied-encounter-design-by-rc-blenis" target="_blank" rel="noopener" aria-label="Read &ldquo;Applied Encounter Design&rdquo;">Read &rarr;</a>
+      <div class="pub-group">
+        <h3 class="pub-status-label">Published</h3>
+        <div class="publication-item">
+          <span class="pub-title"><a href="https://www.feignlit.com/featured/applied-encounter-design-by-rc-blenis">“Applied Encounter Design”</a></span>
+          <span class="pub-venue">Feign</span><span class="pub-year"> · August 2026</span>
+        </div>
       </div>
     </section>
-      <!-- PUBLICATIONS_LIST:END -->
-    </div>
-
+    <!-- PUBLICATIONS_LIST:END -->
   </div>
+
+  <section class="writing-newsletter wrap" id="the-texture-of-it" aria-labelledby="newsletter-heading">
+    <div>
+      <p class="label">Newsletter</p>
+      <h2 id="newsletter-heading"><i>Incantations</i> on Substack</h2>
+      <p>Essays and photographs about nursing, teaching, and what we notice.</p>
+      <div class="newsletter-links">
+        <a href="https://rcblenis.substack.com/subscribe">Subscribe on Substack</a>
+        <a href="https://rcblenis.substack.com/archive">Browse the archive</a>
+      </div>
+    </div>
+    <a class="newsletter-story" href="https://rcblenis.substack.com/p/the-empty-chairs">
+      <img src="photography/sand-and-spirit/images/sanctuary-from-above-800.jpg" width="800" height="600" loading="lazy"
+           alt="From the balcony, rows of green chairs flank two monks at a table.">
+      <span>Read “The Empty Chairs” <span aria-hidden="true">↗</span></span>
+    </a>
+  </section>
 </main>
 
 <!-- ═══ FOOTER ═══ -->
 
-<footer>
-  <nav class="footer-links" aria-label="Footer">
-    <a href="research.html">Research</a>
-    <a href="index.html#teaching">Teaching</a>
-    <a href="publications.html">Writing</a>
-    <a href="photography/">Photography</a>
-    <a href="https://orcid.org/0000-0002-8751-9854" target="_blank" rel="noopener">ORCID</a>
-    <a href="RCBlenis_CV.pdf">CV (PDF)</a>
-    <a href="index.html#contact">Contact</a>
-  </nav>
-  <p>&copy; 2026 Colin Blenis. All rights reserved. Views expressed here are my own.</p>
+<footer class="site-footer wrap night">
+  <div class="footer-main">
+    <a class="signature" href="index.html">Colin Blenis</a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#contact">Contact</a>
+      <a href="index.html#editor-resources">Bio &amp; portrait</a>
+      <a href="https://rcblenis.substack.com/">Incantations on Substack</a>
+      <a href="https://orcid.org/0000-0002-8751-9854">ORCID</a>
+      <a href="RCBlenis_CV.pdf">CV (PDF)</a>
+    </nav>
+  </div>
+  <p>© 2026 Colin Blenis. All rights reserved. Views expressed here are my own.</p>
 </footer>
 
 <!-- ═══ DATA ═══ -->

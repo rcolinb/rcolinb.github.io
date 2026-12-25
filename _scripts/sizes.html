@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Colin Blenis | Local screen preview</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    background: #e5e3dd;
+    color: #182034;
+    font: 15px/1.4 system-ui, sans-serif;
+    margin: 0;
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  header, nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; }
+  header { background: #f7f4ed; padding: .5rem 1rem; gap: .25rem 2rem; border-bottom: 1px solid #c7c5bd; }
+  button, a, select { color: inherit; font: inherit; min-height: 44px; padding: .7rem .9rem; }
+  select { background: transparent; border: 1px solid #c7c5bd; border-radius: .3rem; }
+  button { background: none; border: 0; cursor: pointer; border-radius: .3rem; }
+  button:hover { background: #e5e3dd; }
+  button[aria-pressed="true"] { background: #10162b; color: #fff; }
+  a { text-underline-offset: .2em; }
+  main { display: grid; place-items: center; margin: 18px; min-height: 0; min-width: 0; position: relative; }
+  iframe { position: absolute; border: none; background: #f7f4ed; box-shadow: 0 6px 26px #10162b2e; }
+  @media (max-width: 560px) {
+    header { gap: .1rem .3rem; }
+    button, a { padding: .55rem; }
+    main { margin: 5px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <select aria-label="Preview page">
+      <option value="home">Home</option>
+      <option value="photography">Photography</option>
+      <option value="journals">In journals</option>
+      <option value="writing">Writing</option>
+      <option value="research">Research</option>
+      <option value="teaching">Teaching</option>
+      <option value="bio">About</option>
+      <option value="contact">Editor bio</option>
+    </select>
+    <nav aria-label="Preview width in pixels">
+      <button data-height="600" aria-pressed="false">320</button>
+      <button data-height="704" aria-pressed="true">390</button>
+      <button data-height="860" aria-pressed="false">430</button>
+      <button data-height="1050" aria-pressed="false">820</button>
+    </nav>
+    <a href="index.html">Full width ↗</a>
+  </header>
+  <main>
+    <iframe title="Website at the selected screen size" src="index.html" width="390" height="704"></iframe>
+  </main>
+  <script>
+    const frame = document.querySelector('iframe');
+    const stage = document.querySelector('main');
+    const buttons = document.querySelectorAll('button');
+    const page = document.querySelector('select');
+    const paths = {
+      home: 'index.html', photography: 'photography/index.html',
+      journals: 'photography/index.html#published', writing: 'publications.html',
+      research: 'research.html', teaching: 'teaching.html',
+      bio: 'index.html#about', contact: 'index.html#editor-resources'
+    };
+    function selectPage() {
+      const key = location.hash.slice(1);
+      page.value = Object.hasOwn(paths, key) ? key : 'home';
+      const path = paths[page.value];
+      document.querySelector('header a').href = path;
+      frame.src = path;
+    }
+    page.addEventListener('change', () => { location.hash = page.value; });
+    window.addEventListener('hashchange', selectPage);
+    selectPage();
+    function fit() {
+      const ratio = Math.min(1, stage.clientWidth / frame.width, stage.clientHeight / frame.height);
+      frame.style.transform = 'scale(' + ratio + ')';
+    }
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const choice of buttons) choice.setAttribute('aria-pressed', String(button === choice));
+        frame.width = button.textContent;
+        frame.height = button.dataset.height;
+        fit();
+      });
+    }
+    new ResizeObserver(fit).observe(stage);
+    fit();
+  </script>
+</body>
+</html>

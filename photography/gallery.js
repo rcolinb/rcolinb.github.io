@@ -1,6 +1,22 @@
 const gallery = document.querySelector('.photo-gallery');
 const viewer = document.querySelector('.gallery-viewer');
 
+const index = gallery?.querySelector('.gallery-index');
+if (index) {
+  document.addEventListener('click', (event) => {
+    if (!index.contains(event.target) || event.target.closest('a')) index.open = false;
+  });
+  document.addEventListener('focusin', (event) => {
+    if (!index.contains(event.target)) index.open = false;
+  });
+  index.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && index.open) {
+      index.open = false;
+      index.querySelector('summary').focus();
+    }
+  });
+}
+
 if (gallery && viewer?.showModal) {
   const links = Array.from(gallery.querySelectorAll('.gallery-image'));
   const title = viewer.querySelector('h2');
@@ -18,7 +34,7 @@ if (gallery && viewer?.showModal) {
     nextPhoto.src = link.href;
     photo.replaceWith(nextPhoto);
     photo = nextPhoto;
-    title.textContent = (caption.querySelector('strong, span') || caption).textContent.trim();
+    title.textContent = link.dataset.title || (caption.querySelector('strong, span') || caption).textContent.trim();
   }
 
   gallery.addEventListener('click', (event) => {
