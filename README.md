@@ -1,4 +1,4 @@
-# Colin Blenis | Nursing, writing and photography
+# Colin Blenis | Nursing scholar and writer
 
 The site is static HTML, CSS and JavaScript, published through GitHub Pages.
 
@@ -19,21 +19,23 @@ Keep assessment materials outside the website repository.
 
 ## Editing the site
 
-- `index.html` contains the heron introduction, selected work, a photo and
-  research pairing, a teaching exercise, About and Contact. Edit `editorBio`
+- `index.html` contains the introduction, selected research and writing,
+  About and Contact. About uses the portrait in `author-photo.jpg`. Edit `editorBio`
   in `_scripts/build-incantations.mjs` to update both Contact and
   `RCBlenis_bio.txt`. Keep the downloadable `RCBlenis_CV.pdf` redacted.
 - `research.html` contains the research questions and scholarly citations.
-  Keep the homepage's selected paper in sync with this list.
-- `teaching.html` hosts the observation exercise, links to the built
-  `cardiac/index.html` simulator and describes the classroom practice.
+  Keep the homepage's selected papers in sync with this list.
+- `teaching.html` hosts the observation exercise and describes the classroom
+  practice. The simulator is paused. Keep `cardiac/` out of both the Pages
+  build (`_config.yml`) and the preview snapshot until it returns.
 - `publications.html` is the Writing page. Edit `publications.js` to
   change archive entries and the homepage's writing selections. The
   Incantations prize entry is managed in `_incantations.json`.
 - `photography/index.html` and `photography/sand-and-spirit/index.html`
   hold the gallery and photo essay. Keep responsive image sources,
   captions and alternative text in sync. Preserve links to individual
-  photographs and update the small homepage triptych when the series changes.
+  photographs. The gallery remains available by URL and from the essay.
+  Writing and Teaching link to the essay.
 - `_scripts/layout.mjs` generates the common navigation and footer.
   The build also regenerates the marked sections and profile metadata.
   The HTML includes the navigation and archive even without JavaScript.
@@ -102,8 +104,8 @@ Teaching now uses its updated “course lead” wording.
 
 ## Shared-link images
 
-The homepage, Writing and Teaching use photographs in their social previews.
-Research uses the 1200 × 630 typographic `social-card.jpg`. Regenerate that
+Writing and Teaching use photographs in their social previews. The homepage
+and Research use the 1200 × 630 typographic `social-card.jpg`. Regenerate that
 card on macOS with system fonts and Core Graphics.
 
 ```sh
@@ -118,7 +120,7 @@ Edit `_incantations.json` to update the essay.
 
 - `"status": "hidden"` removes the homepage prize feature, publication entry,
   structured-data award, and `incantations.html`.
-- `"status": "announced"` adds the prize feature within Selected work, the
+- `"status": "announced"` adds the prize in the homepage Writing list, the
   forthcoming publication entry and award metadata.
 - `"status": "published"` changes the copy and actions to the publication
   state and enables the optional citation, judge quotation, excerpt, and
@@ -151,7 +153,7 @@ The last command restores the configured state.
 
 When the journal's announcement is public, set `status` to `announced`. Add its
 public URL to `announcementUrl` when available. An empty URL simply omits the
-announcement button.
+announcement link in the Writing archive.
 
 The Publications page is pre-rendered from `publications.js` during this build,
 so its records remain present in delivered HTML and readable without

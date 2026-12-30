@@ -4,18 +4,14 @@ export function applyLayout(source, page, essayEnabled) {
   const home = page === 'index.html' ? '' : prefix + 'index.html';
   const pages = [
     ['research.html', 'Research'],
-    ['teaching.html', 'Teaching'],
     ['publications.html', 'Writing'],
+    ['teaching.html', 'Teaching'],
     ...(essayEnabled ? [['incantations.html', 'Incantations']] : []),
-    ['photography/', 'Photography'],
     ['#about', 'About'],
-    ['#contact', 'Contact'],
   ];
   const links = pages.map(([path, label]) => {
     const href = path.startsWith('#') ? home + path : prefix + path;
-    const isCurrent = page === path || page === path + 'index.html';
-    const isSection = path.endsWith('/') && page.startsWith(path);
-    const current = isCurrent ? ' aria-current="page"' : isSection ? ' aria-current="location"' : '';
+    const current = page === path ? ' aria-current="page"' : '';
     return `    <li><a href="${href}"${current}>${label}</a></li>`;
   });
   const header = `<nav id="mainNav" class="bar night wrap" aria-label="Main">
@@ -33,7 +29,6 @@ ${links.join('\n')}
       <a href="${home}#editor-resources">Bio &amp; portrait</a>
       <a href="https://rcblenis.substack.com/">Incantations on Substack</a>
       <a href="https://orcid.org/0000-0002-8751-9854">ORCID</a>
-      <a href="${prefix}RCBlenis_CV.pdf">CV (PDF)</a>
     </nav>
   </div>
   <p>© 2026 Colin Blenis. All rights reserved. Views expressed here are my own.</p>

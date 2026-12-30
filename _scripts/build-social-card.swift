@@ -41,7 +41,7 @@ context.fill(CGRect(x: 96, y: 533, width: 1008, height: 1))
 context.fill(CGRect(x: 96, y: 96, width: 1008, height: 1))
 
 centered("Colin Blenis", fontName: "Georgia", size: 80, color: color(247, 244, 237), top: 204)
-centered("Nursing, writing & photography", fontName: "Georgia-Italic", size: 35, color: color(241, 212, 163), top: 321)
+centered("Nursing scholar and writer", fontName: "Georgia-Italic", size: 35, color: color(241, 212, 163), top: 321)
 centered("rcblenis.com", fontName: "Helvetica", size: 21, color: color(241, 212, 163), top: 465)
 
 let image = context.makeImage()!

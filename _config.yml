@@ -5,9 +5,5 @@ exclude:
   - _scripts
   - _drafts
   - README.md
-  # The cardiac simulator publishes as a single built file; its build inputs
-  # stay in the repository but are not served.
-  - cardiac/src
-  - cardiac/build.py
-  - cardiac/CONTRACT.md
-  - cardiac/README.md
+  # Keep the simulator in source control while it is off the site.
+  - cardiac

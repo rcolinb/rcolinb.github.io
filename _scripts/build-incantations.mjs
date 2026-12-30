@@ -165,20 +165,22 @@ function publicationStatus(config) {
 }
 
 function homepageWritingFeature(config, dedicatedPageEnabled) {
-  const action = primaryAction(config);
-  const title = dedicatedPageEnabled
-    ? `<a href="incantations.html">&ldquo;${escapeHtml(config.title)}&rdquo;</a>`
-    : `&ldquo;${escapeHtml(config.title)}&rdquo;`;
-  return `<div class="hero-prize">
-  <h3 class="hero-prize-title">${title}</h3>
-  <p class="hero-prize-award">${escapeHtml(config.award)}</p>
-  <p class="hero-prize-status">Selected by ${escapeHtml(config.judge)} <span aria-hidden="true">·</span> ${publicationStatus(config)}</p>${action ? `\n  <div class="essay-actions">${action}</div>` : ""}
-</div>`;
+  const href = dedicatedPageEnabled ? "incantations.html"
+    : config.status === "published" && config.publicationUrl
+      ? escapeHtml(config.publicationUrl)
+      : "publications.html#incantations";
+  const status = config.status === "announced" ? "Forthcoming essay" : "Essay";
+  return `<a class="work-entry" href="${href}">
+  <h3>${escapeHtml(config.title)}</h3>
+  <p class="venue">Indiana Review <span>· ${status}</span></p>
+  <p>${escapeHtml(config.award)}.</p>
+</a>`;
 }
 
 
 function incantationsPublication(config) {
   const publication = {
+    id: "incantations",
     genre: "cnf",
     status: config.status === "announced" ? "forthcoming" : "published",
     title: escapeHtml(config.title),
@@ -288,13 +290,13 @@ ${generatedPageMarker}
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Colin Blenis — Nursing, writing and photography">
+<meta property="og:image:alt" content="Colin Blenis — Nursing scholar and writer">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="&ldquo;${escapeHtml(config.title)}&rdquo; | Colin Blenis">
 <meta name="twitter:description" content="Winner of the 2026 Indiana Review Creative Nonfiction Prize, selected by Ross Gay.">
 <meta name="twitter:image" content="https://rcblenis.com/social-card.jpg">
-<meta name="twitter:image:alt" content="Colin Blenis — Nursing, writing and photography">
+<meta name="twitter:image:alt" content="Colin Blenis — Nursing scholar and writer">
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -405,7 +407,6 @@ async function copyProductionSnapshot(dedicatedPageEnabled) {
     "research.css",
     "teaching.html",
     "writing.css",
-    "cardiac/index.html",
     "RCBlenis_CV.pdf",
     "RCBlenis_bio.txt",
     "styles.css",
@@ -450,7 +451,7 @@ if (requestedStatus) {
 const visible = config.status !== "hidden";
 const dedicatedPageEnabled = visible && config.dedicatedPage;
 const scholarshipDescription =
-  "Colin Blenis is a nurse educator, writer, and photographer in Atlanta. Explore his nursing research, teaching, essays, poems, and photography.";
+  "Colin Blenis is a nursing scholar and writer in Atlanta. His research, essays, and poems explore clinical judgment, memory, and the ethics of care.";
 
 let indexHtml = await readFile(join(root, "index.html"), "utf8");
 indexHtml = replaceHtmlRegion(
@@ -461,9 +462,9 @@ indexHtml = replaceHtmlRegion(
 // Keep the editor copy and downloadable version identical in each release state.
 indexHtml = replaceHtmlRegion(indexHtml, "INCANTATIONS_EDITOR_RESOURCES", "");
 const editorBio = [
-  "Colin Blenis is a writer, photographer, and assistant professor of nursing at Chamberlain University in Atlanta. He studies clinical judgment, memory, and the ethics of care.",
+  "Colin Blenis is a writer and an assistant professor of nursing at Chamberlain University in Atlanta. He studies clinical judgment, memory, and the ethics of care.",
   visible && `His essay “${config.title}” won the 2026 Indiana Review Creative Nonfiction Prize.`,
-  "River Teeth nominated his essay “The Net” for a Pushcart Prize. His writing has also appeared in JAMA, the American Journal of Nursing, and The Massachusetts Review. His photographs have appeared in Blue Mesa Review, rvr trsh, and FLARE Magazine. More at rcblenis.com",
+  "River Teeth nominated his essay “The Net” for a Pushcart Prize. His writing has also appeared in JAMA, the American Journal of Nursing, and The Massachusetts Review. More at rcblenis.com",
 ].filter(Boolean).join(" ");
 indexHtml = replaceHtmlRegion(indexHtml, "EDITOR_BIO", `<p>${escapeHtml(editorBio)}</p>`);
 await writeIfChanged(join(root, "RCBlenis_bio.txt"), editorBio + "\n");

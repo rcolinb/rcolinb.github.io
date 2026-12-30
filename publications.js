@@ -36,7 +36,7 @@ window.PUBLICATIONS = [
 
   // ── Creative Nonfiction ──
   // INCANTATIONS_PUBLICATION:START
-  {"genre":"cnf","status":"forthcoming","title":"Incantations","awardNote":"Winner of the 2026 Indiana Review Creative Nonfiction Prize, selected by Ross Gay","venue":"Indiana Review","date":"Forthcoming, Winter 2026/27","announcementUrl":"https://www.instagram.com/p/DbGP1PPkadH/?img_index=1"},
+  {"id":"incantations","genre":"cnf","status":"forthcoming","title":"Incantations","awardNote":"Winner of the 2026 Indiana Review Creative Nonfiction Prize, selected by Ross Gay","venue":"Indiana Review","date":"Forthcoming, Winter 2026/27","announcementUrl":"https://www.instagram.com/p/DbGP1PPkadH/?img_index=1"},
   // INCANTATIONS_PUBLICATION:END
   { genre:'cnf', status:'forthcoming', title:'Without Identifiable Antecedent', venue:'Fourth Genre: Explorations in Nonfiction', date:'Forthcoming, Vol. 29, No. 1, Spring 2027' },
   { genre:'cnf', status:'published', id:'the-net', selected:true, shortVenue:'River Teeth', title:'The Net', venue:'River Teeth: A Journal of Nonfiction Narrative', date:'Vol. 28, No. 1, Fall 2026, pp. 9–19', url:'https://doi.org/10.1353/rvt.2026.a1008990', access:'Project MUSE', awardNote:'Nominated for a Pushcart Prize by River Teeth' },
@@ -99,7 +99,7 @@ ${groups.filter(Boolean).join('\n')}
 }
 
 function selectedWorkHtml() {
-  const genres = { cnf: 'Essay', poetry: 'Poetry', fiction: 'Fiction' };
+  const genres = { cnf: 'Essay', poetry: 'Poem', fiction: 'Fiction' };
   return Object.entries(genres).flatMap(([genre, label]) =>
     window.PUBLICATIONS.filter(item => item.selected && item.genre === genre)
       .map(item => {
@@ -107,8 +107,8 @@ function selectedWorkHtml() {
         const href = item.url ? ` href="${item.url}"` : '';
         const note = item.awardNote ? `\n          <p>${item.awardNote}.</p>` : '';
         return `        <${tag} class="work-entry"${href}>
-          <p class="label">${label} &nbsp; / &nbsp; ${item.shortVenue || item.venue}</p>
-          <h3>${item.title}</h3>${note}
+          <h3>${item.title}</h3>
+          <p class="venue">${item.shortVenue || item.venue} <span>· ${label}</span></p>${note}
         </${tag}>`;
       })
   ).join('\n');
